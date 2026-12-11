@@ -1,13 +1,13 @@
 {
-  "name": "Pesanin",
-  "short_name": "Pesanin",
+  "name": "PESANIN",
+  "short_name": "PESANIN",
   "description": "Simulator pesan makanan online. Pesanan tidak benar-benar dikirim.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FFF8E7",
-  "theme_color": "#FF5A36",
+  "theme_color": "#FF5A1F",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
