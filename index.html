@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FF5A36">
+  <meta name="description" content="Pesanin: simulator pesan makanan online. Pesanan tidak benar-benar dikirim.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Pesanin</title>
+</head>
+<body>
+  <div id="app">
+    <header id="top">
+      <button id="back" class="icon-btn" data-act="back" aria-label="Kembali" hidden>&lt;</button>
+      <h1 id="title">Pesanin</h1>
+      <button id="cartBtn" class="icon-btn cart-btn" data-act="open-cart" aria-label="Keranjang">Keranjang<span id="cartBadge" class="badge" hidden>0</span></button>
+    </header>
+    <main id="view"></main>
+    <nav id="nav">
+      <button data-tab="home" class="tab">Beranda</button>
+      <button data-tab="orders" class="tab">Pesanan</button>
+      <button data-tab="profile" class="tab">Profil</button>
+    </nav>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="modal" hidden></div>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
