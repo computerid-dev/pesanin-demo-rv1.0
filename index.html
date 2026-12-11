@@ -3,31 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FF5A36">
-  <meta name="description" content="Pesanin: simulator pesan makanan online. Pesanan tidak benar-benar dikirim.">
+  <meta name="theme-color" content="#FF5A1F">
+  <meta name="description" content="PESANIN: simulator pesan makanan online. Pesanan tidak benar-benar dikirim.">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css">
-  <title>Pesanin</title>
+  <title>PESANIN</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    html, body { margin: 0; min-height: 100%; }
+    body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); -webkit-tap-highlight-color: transparent; }
+  </style>
 </head>
-<body>
-  <div id="app">
-    <header id="top">
-      <button id="back" class="icon-btn" data-act="back" aria-label="Kembali" hidden>&lt;</button>
-      <h1 id="title">Pesanin</h1>
-      <button id="cartBtn" class="icon-btn cart-btn" data-act="open-cart" aria-label="Keranjang">Keranjang<span id="cartBadge" class="badge" hidden>0</span></button>
-    </header>
-    <main id="view"></main>
-    <nav id="nav">
-      <button data-tab="home" class="tab">Beranda</button>
-      <button data-tab="orders" class="tab">Pesanan</button>
-      <button data-tab="profile" class="tab">Profil</button>
-    </nav>
-    <div id="toast" role="status" aria-live="polite"></div>
-    <div id="modal" hidden></div>
-  </div>
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <div id="app-root"></div>
+  <div id="toast-host" class="fixed left-0 right-0 bottom-24 z-[9999] flex flex-col items-center gap-2 pointer-events-none"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="src/lib/sound.js"></script>
+  <script src="src/lib/drivers.js"></script>
+  <script src="src/lib/vouchers.js"></script>
+  <script src="src/data/generator.js"></script>
+  <script src="src/components/foodSvg.js"></script>
+  <script src="src/components/map.js"></script>
+  <script src="src/lib/db.js"></script>
+  <script src="src/pages/buyer.js"></script>
+  <script src="src/pages/roles.js"></script>
+  <script src="src/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  </script>
 </body>
 </html>
