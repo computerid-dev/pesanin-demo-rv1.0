@@ -1,5 +1,5 @@
-const CACHE = "pesanin-v1";
-const FILES = ["./", "./index.html", "./css/style.css", "./js/data.js", "./js/app.js", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
+const CACHE = "pesanin-v2";
+const FILES = ["./src/lib/sound.js","./src/lib/drivers.js","./src/lib/vouchers.js","./src/data/generator.js","./src/components/foodSvg.js","./src/components/map.js","./src/lib/db.js","./src/pages/buyer.js","./src/pages/roles.js","./src/app.js","./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
